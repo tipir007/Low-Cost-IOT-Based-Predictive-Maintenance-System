@@ -1,0 +1,8 @@
+cari model deep learning untuk data series learning
+LSTM
+XG-Boost
+Gru
+
+RPM 
+100
+

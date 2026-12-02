@@ -1,0 +1,8 @@
+Dosen: Secara umum kasusnya menarik, namun komentar utama sy dr ini, blm ada model spesifik apa yg digunakan untuk proses estimasi RUL itu ya.. model tsb yg dikaji tanpa dan dengan weak label tsb..
+Serta menurut sy tdk perlu sampai arsitektur iot nya ya, kita ke ranah pemodelannya saja
+
+Saya : Mau memastikan arsitektur IOT tidak usah, tetapi alur pemrosesan data nya dari IOT dan sensor tetap dijelaskan ya Pak?
+
+Dosen : Boleh, sebagai informasi saja
+
+feedback dari dosen terhadap ini

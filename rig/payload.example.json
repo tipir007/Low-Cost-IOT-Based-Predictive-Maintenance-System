@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "machine_id": "RIG01",
+  "setpoint_rpm": 100,
+  "rms_x": 0.12,
+  "rms_y": 0.11,
+  "rms_z": 0.18,
+  "kurt_x": 3.1,
+  "kurt_y": 3.0,
+  "kurt_z": 3.4,
+  "temp_c": 42.5,
+  "voltage_v": 220.0,
+  "current_a": 0.55,
+  "power_w": 60.0,
+  "timestamp": "2026-10-25T12:00:00Z"
+}

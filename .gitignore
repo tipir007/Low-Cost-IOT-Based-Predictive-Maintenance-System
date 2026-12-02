@@ -1,0 +1,26 @@
+# Large public datasets (FEMTO / C-MAPSS) — keep local only
+/data/
+
+# USB driver installer
+/CP210x_Universal_Windows_Driver/
+
+# PlatformIO / Arduino build
+**/.pio/
+**/__pycache__/
+*.pyc
+.python-version
+
+# Office / OS junk
+~$*
+*.tmp
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Editor
+.vscode/
+.idea/
+
+# Local temp / scratch
+**/_preview_tmp/
+*.log

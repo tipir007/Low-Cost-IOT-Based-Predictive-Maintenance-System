@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "author": "CHRISTOPHER ROBERTO",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-devkit-c-v4",
+      "id": "esp",
+      "top": 48,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-slide-potentiometer",
+      "id": "potRms",
+      "top": 0,
+      "left": -460,
+      "attrs": { "travelLength": "30" }
+    },
+    {
+      "type": "wokwi-slide-potentiometer",
+      "id": "potTemp",
+      "top": 150,
+      "left": -460,
+      "attrs": { "travelLength": "30" }
+    },
+    {
+      "type": "wokwi-slide-potentiometer",
+      "id": "potCurrent",
+      "top": 300,
+      "left": -460,
+      "attrs": { "travelLength": "30" }
+    },
+    {
+      "type": "wokwi-slide-potentiometer",
+      "id": "potRpm",
+      "top": 450,
+      "left": -460,
+      "attrs": { "travelLength": "30" }
+    },
+    { "type": "wokwi-text", "id": "lblRms", "top": -28, "left": -460, "attrs": { "text": "1 RMS  GPIO 34" } },
+    { "type": "wokwi-text", "id": "lblTemp", "top": 122, "left": -460, "attrs": { "text": "2 Suhu  GPIO 35" } },
+    { "type": "wokwi-text", "id": "lblCurrent", "top": 272, "left": -460, "attrs": { "text": "3 Arus  GPIO 32" } },
+    { "type": "wokwi-text", "id": "lblRpm", "top": 422, "left": -460, "attrs": { "text": "4 Setpoint  GPIO 33" } }
+  ],
+  "connections": [
+    ["esp:TX", "$serialMonitor:RX", "", []],
+    ["esp:RX", "$serialMonitor:TX", "", []],
+    ["potRms:VCC", "esp:3V3", "red", []],
+    ["potRms:GND", "esp:GND.1", "black", []],
+    ["potRms:SIG", "esp:34", "green", []],
+    ["potTemp:VCC", "esp:3V3", "red", []],
+    ["potTemp:GND", "esp:GND.1", "black", []],
+    ["potTemp:SIG", "esp:35", "green", []],
+    ["potCurrent:VCC", "esp:3V3", "red", []],
+    ["potCurrent:GND", "esp:GND.2", "black", []],
+    ["potCurrent:SIG", "esp:32", "green", []],
+    ["potRpm:VCC", "esp:3V3", "red", []],
+    ["potRpm:GND", "esp:GND.2", "black", []],
+    ["potRpm:SIG", "esp:33", "green", []]
+  ],
+  "dependencies": {}
+}
