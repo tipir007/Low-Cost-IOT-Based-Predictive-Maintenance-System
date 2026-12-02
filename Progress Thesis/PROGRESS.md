@@ -2,7 +2,8 @@
 
 > Folder ini untuk **dokumentasi progress operasional** (alat, firmware, PPT, checklist).  
 > Keputusan ilmiah & desain terkunci tetap di `review_thesis.md`.  
-> Terakhir diperbarui: **22 November 2026** (**Sesi 4 lulus**: getaran MPU → CSV, motor mati)
+> Terakhir diperbarui: **2 Desember 2026** (repo GitHub di-push)  
+> Remote: https://github.com/tipir007/Low-Cost-IOT-Based-Predictive-Maintenance-System
 
 ---
 
