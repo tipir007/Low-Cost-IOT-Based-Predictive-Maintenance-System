@@ -2,7 +2,7 @@
 
 > Folder ini untuk **dokumentasi progress operasional** (alat, firmware, PPT, checklist).  
 > Keputusan ilmiah & desain terkunci tetap di `review_thesis.md`.  
-> Terakhir diperbarui: **2 Desember 2026** (repo GitHub di-push)  
+> Terakhir diperbarui: **13 Desember 2026** (PZEM AC V/I/P lulus)  
 > Remote: https://github.com/tipir007/Low-Cost-IOT-Based-Predictive-Maintenance-System
 
 ---
@@ -11,17 +11,70 @@
 
 | Jalur | Status | Catatan |
 |--------|--------|---------|
-| PPT kolokium Rev02 | ✅ Siap pakai | 29 slide; s16/s23 persamaan + keterangan; s25 contoh angka WL |
+| PPT kolokium (RUL) | ✅ **Sudah dipresentasikan** | `presentasi_Proposal_ChristopherRev02_fixed.pptx` (arsip) |
+| Arah ilmiah | ⏳ **Pivot AD** | Judul sementara §2.7 — menunggu ratifikasi dosen |
+| Proposal AD Rev01 | ✅ Judul ≤15 kata + verifikasi | `Proposal_Christopher_M0501252075_Rev01.docx` (judul tanpa “Multimodal”; logo; OMML; Bab III timeline+alat) |
 | Meja Sesi 1 (I2C + suhu) | ✅ Lulus 13 Nov 2026 | `0x68` DS3231, `0x69` MPU, suhu 28,1 °C |
 | Meja Sesi 2 (microSD) | ✅ Lulus 22 Nov 2026 | Mount + tulis `test.csv` (terverifikasi di PC) |
 | Logging RTC + suhu → CSV | ✅ Lulus 22 Nov 2026 | `/RIG01_temp.csv` terverifikasi di PC |
-| Getaran MPU → CSV | ✅ Lulus 22 Nov 2026 | Diam: RMS ~0,002 g; **motor hidup**: RMS ~0,1–0,5 g, kurt ↑ |
-| PZEM / rpm poros / uji 24 jam | ⏳ Belum | Berikutnya pasang PZEM (steker dicabut saat wiring) |
+| Getaran MPU → CSV | ✅ Lulus (ulang 3 Des 2026) | Perbaiki SDA→21; `esp32-log-vib` OK |
+| PZEM-004T (V/I/P AC) | ✅ **Lulus 12–13 Des 2026** | Serial `V≈234`, `I≈0,43 A`, `P≈32–39 W` (motor RUN); env `esp32-log-pzem` → `/RIG01_log.csv` |
+| Rpm poros / uji 24 jam | ⏳ Belum | Berikutnya setelah CSV sehat diam+RUN tersimpan |
 | FEMTO 6 lengan (angka) | ⏳ Paralel | Gate data dosen: awal Jan 2027 |
 
 ---
 
 ## Log progress
+
+### 12–13 Desember 2026 — Sesi 5 (PZEM AC) — **lulus**
+
+**Tujuan:** verifikasi pembacaan tegangan, arus, daya dari PZEM-004T 10 A pada jalur suplai 220 V ke UX-52 + motor.
+
+**Wiring (terverifikasi continuity 1–12 OK sebelum ON)**
+- UART: ESP **GPIO16=RX** ← PZEM TX · **GPIO17=TX** → PZEM RX · VCC→**VIN/5V** · GND bersama
+- AC: steker → saklar ON/OFF → **fuse T2A di L** → PZEM **LIN/NIN** → **LOUT/NOUT** → UX **AC(L)/AC(N)**
+- Diagram: `Foto dokumentasi/Tahap 1/PZEM_wiring.png`
+- Foto cek: `Foto dokumentasi/Tahap 1/cek koneksi pzem1/`
+
+**Firmware:** `log_pzem.cpp` / env **`esp32-log-pzem`** · Serial 115200 → `/RIG01_log.csv`
+
+**Hasil Serial (motor RUN, contoh 12/13 Des 2026)**
+- Status `OK` · getaran & suhu ikut terbaca (`T≈29 °C`)
+- **`V≈233,6–233,9`** · **`I≈0,431–0,440 A`** · **`P≈32–39 W`**
+- Angka wajar untuk motor gearbox 60 W beroperasi (arus nameplate ~0,5 A)
+
+**Keputusan:** Sesi PZEM AC **lulus**. Arus yang diukur = arus **suplai** controller+motor (bukan gulungan internal).
+
+**Lanjut**
+1. Simpan screenshot Serial + salin `RIG01_log.csv` ke PC (arsip diam + RUN)
+2. Catat RPM display UX saat sesi
+3. Baseline CSV sehat (diam + 1–2 setpoint) → uji kontinu / menuju 24 jam
+4. Paralel: pipeline FEMTO
+
+---
+
+### 5 Desember 2026 — PPT kolokium (versi presentasi)
+
+**Berkas yang dipresentasikan (kunci):**  
+`Proposal Thesis/presentasi_Proposal_ChristopherRev02_fixed.pptx`
+
+Rev02 / Rev03 lain di folder yang sama = arsip / draft, bukan versi presentasi.
+
+**Review detail** (inventaris 29 slide, kekuatan, celah, cek kunci §1a):  
+`review_thesis.md` → **§1c-bis**.
+
+---
+
+### 3 Desember 2026 — Sesi 5 (PZEM) — wiring + firmware siap (pra-uji AC)
+
+**Status:** Persiapan selesai 3 Des; **uji AC 220 V lulus 12–13 Des 2026** (lihat entri di atas).
+
+**Firmware:** `log_pzem.cpp` / env **`esp32-log-pzem`** → `/RIG01_log.csv`  
+**UART:** ESP **GPIO16=RX** ← PZEM TX · ESP **GPIO17=TX** → PZEM RX · PZEM VCC→**VIN/5V** · GND bersama.
+
+**AC:** L → sekring T2A → PZEM LIN → LOUT → UX-52; N → NIN → NOUT → UX.
+
+---
 
 ### 22 November 2026 — Sesi 4 (getaran MPU → CSV) — lulus
 
@@ -147,6 +200,7 @@ Skrip terkait (arsip kerja): `_fix_s16_eq.py`, `_fix_s23_eq.py`, `_bangun_pmc_re
 | DS3231 | I2C `0x68` |
 | DS18B20 data | GPIO4 (+ pull-up 4,7 kΩ ke 3,3 V) |
 | microSD SPI | CS5 · SCK18 · MISO19 · MOSI23 · VCC=VIN · GND |
+| PZEM-004T UART | RX=GPIO16 · TX=GPIO17 · VCC=VIN/5V · GND |
 
 ---
 
@@ -159,9 +213,10 @@ Skrip terkait (arsip kerja): `_fix_s16_eq.py`, `_fix_s23_eq.py`, `_bangun_pmc_re
 - [x] CSV berkala berisi **waktu RTC sungguhan** + suhu (Sesi 3, 22 Nov 2026)
 - [x] Getaran (RMS/kurtosis) ke SD — motor mati (Sesi 4, 22 Nov 2026)
 - [x] Getaran ke SD — motor hidup (22 Nov; video + Serial RMS naik) — kunci display ~500 bila target keluar 100 rpm
-- [ ] PZEM di jalur 220 V (pasang saat steker dicabut)
+- [x] PZEM di jalur 220 V — V/I/P terbaca Serial (12–13 Des 2026; motor RUN ≈234 V / 0,43 A / 32–39 W)
+- [ ] Arsip CSV diam + RUN ke PC + catat RPM display
 - [ ] Ukur rpm poros ~100 rpm
-- [ ] Uji 24 jam
+- [ ] Uji 24 jam / rekaman kontinu sehat
 - [ ] Satu lintasan degradasi RIG01
 
 ---

@@ -31,6 +31,7 @@ DallasTemperature ds(&ow);
 RTC_DS3231 rtc;
 
 static bool ready = false;
+static bool rtcOk = false;
 static uint8_t mpuAddr = 0;
 static float axBuf[N_SAMP];
 static float ayBuf[N_SAMP];
@@ -39,6 +40,15 @@ static float azBuf[N_SAMP];
 static void isoUtc(const DateTime &t, char *buf, size_t n) {
   snprintf(buf, n, "%04d-%02d-%02dT%02d:%02d:%02dZ",
            t.year(), t.month(), t.day(), t.hour(), t.minute(), t.second());
+}
+
+static void fillTimestamp(char *buf, size_t n) {
+  if (rtcOk) {
+    isoUtc(rtc.now(), buf, n);
+  } else {
+    // Tanpa RTC (uji isolasi): stempel millis
+    snprintf(buf, n, "ms-%lu", (unsigned long)millis());
+  }
 }
 
 static bool i2cWrite8(uint8_t addr, uint8_t reg, uint8_t val) {
@@ -95,33 +105,72 @@ static bool mpuReadAccelG(float *ax, float *ay, float *az) {
   return true;
 }
 
-static bool initMpu() {
-  // WAJIB 0x69 (AD0→3V3). Jangan pakai 0x68 — itu DS3231; baca register-nya
-  // menghasilkan "RMS palsu" meski motor mati.
-  if (!i2cPresent(0x69)) {
-    Serial.println("MPU tidak ada di 0x69. Sambungkan AD0 modul ke 3V3.");
-    Serial.println("I2C scan:");
-    for (uint8_t a = 1; a < 127; a++) {
-      if (i2cPresent(a)) Serial.printf("  ketemu 0x%02X\n", a);
-    }
+// Baca WHO_AM_I (reg 0x75). Return true jika nilai khas MPU / klon GY-521.
+static bool whoLooksLikeMpu(uint8_t addr, uint8_t *whoOut) {
+  uint8_t who = 0;
+  if (!i2cRead(addr, REG_WHO_AM_I, &who, 1)) {
+    if (whoOut) *whoOut = 0xFF;
     return false;
   }
-  if (!mpuWake(0x69)) return false;
+  if (whoOut) *whoOut = who;
+  return (who == 0x68 || who == 0x70 || who == 0x71 || who == 0x72 || who == 0x98);
+}
+
+static void dumpI2cWho() {
+  Serial.println("Diagnosa I2C (alamat + WHO@0x75):");
+  for (uint8_t a = 1; a < 127; a++) {
+    if (!i2cPresent(a)) continue;
+    uint8_t who = 0;
+    bool mpu = whoLooksLikeMpu(a, &who);
+    if (a == 0x68) {
+      Serial.printf("  0x%02X  WHO=0x%02X  %s\n", a, who,
+                    mpu ? "→ MPU (AD0 masih LOW — pindah AD0 ke 3V3!)"
+                        : "→ biasanya DS3231 RTC (bukan MPU)");
+    } else if (a == 0x69) {
+      Serial.printf("  0x%02X  WHO=0x%02X  %s\n", a, who,
+                    mpu ? "→ MPU OK (AD0 HIGH)" : "→ ada device, tapi bukan MPU");
+    } else if (a == 0x57) {
+      Serial.printf("  0x%02X  WHO=0x%02X  → EEPROM modul RTC\n", a, who);
+    } else {
+      Serial.printf("  0x%02X  WHO=0x%02X  %s\n", a, who,
+                    mpu ? "→ mirip MPU" : "→ device lain");
+    }
+  }
+}
+
+static bool tryMpuAt(uint8_t addr) {
+  uint8_t who = 0;
+  if (!i2cPresent(addr)) return false;
+  if (!whoLooksLikeMpu(addr, &who)) return false;
+  if (!mpuWake(addr)) return false;
+  mpuAddr = addr;
   float ax, ay, az;
-  mpuAddr = 0x69;
   if (!mpuReadAccelG(&ax, &ay, &az)) {
     mpuAddr = 0;
     return false;
   }
-  // Diam: salah satu sumbu mendekati ±1 g (gravitasi)
   float mag = fabsf(ax) + fabsf(ay) + fabsf(az);
   if (mag < 0.2f) {
     Serial.println("Sampel accel terlalu kecil — kemungkinan bukan MPU");
     mpuAddr = 0;
     return false;
   }
-  Serial.printf("MPU OK @0x69  sampel ax=%.3f ay=%.3f az=%.3f g\n", ax, ay, az);
+  Serial.printf("MPU OK @0x%02X  WHO=0x%02X  ax=%.3f ay=%.3f az=%.3f g\n",
+                addr, who, ax, ay, az);
   return true;
+}
+
+static bool initMpu() {
+  // MPU harus di 0x69 (AD0→VCC/3V3) supaya tidak bentrok DS3231 @0x68.
+  if (tryMpuAt(0x69)) return true;
+
+  Serial.println("MPU tidak terlihat di bus.");
+  Serial.println("Langkah uji:");
+  Serial.println("  1) Cabut SDA+SCL modul DS3231 (VCC/GND boleh tetap).");
+  Serial.println("  2) Jumper PENDEK AD0→VCC langsung di header MPU.");
+  Serial.println("  3) Ukur kontinyuitas: SDA MPU→GPIO21, SCL MPU→GPIO22.");
+  dumpI2cWho();
+  return false;
 }
 
 static float meanOf(const float *v, int n) {
@@ -173,9 +222,8 @@ static void ensureHeader() {
 
 static bool appendRow(float rmsX, float rmsY, float rmsZ,
                       float kX, float kY, float kZ, float tempC) {
-  DateTime now = rtc.now();
-  char ts[25];
-  isoUtc(now, ts, sizeof(ts));
+  char ts[32];
+  fillTimestamp(ts, sizeof(ts));
 
   File f = SD.open(CSV_PATH, FILE_APPEND);
   if (!f) {
@@ -219,15 +267,19 @@ void setup() {
   ds.begin();
 
   Serial.println("I2C scan:");
+  bool any = false;
   for (uint8_t a = 1; a < 127; a++) {
-    if (i2cPresent(a)) Serial.printf("  ketemu 0x%02X\n", a);
+    if (i2cPresent(a)) {
+      Serial.printf("  ketemu 0x%02X\n", a);
+      any = true;
+    }
   }
+  if (!any) Serial.println("  (kosong — tidak ada device di SDA21/SCL22)");
 
-  if (!rtc.begin()) {
-    Serial.println("DS3231 GAGAL");
-    return;
-  }
-  if (rtc.lostPower() || rtc.now().year() < 2024) {
+  rtcOk = rtc.begin();
+  if (!rtcOk) {
+    Serial.println("DS3231 GAGAL — lanjut uji MPU tanpa RTC");
+  } else if (rtc.lostPower() || rtc.now().year() < 2024) {
     rtc.adjust(DateTime(F(__DATE__), F(__TIME__)));
     Serial.println("RTC diset dari waktu compile");
   }

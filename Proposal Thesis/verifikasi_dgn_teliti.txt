@@ -1,0 +1,7 @@
+lakukan verifikasi dengan teliti:
+1. Check dan test halaman 1 jika halaman 1 sudah ok lanjut ke halaman 2
+2. Jika halaman 1 belum ok, perbaiki sampai ok baru lanjut ke halaman 2
+3. Begitu seterusnya sampai selesa
+4. Lakukan verifikasi akhir pada seluruh Bab dan subbab kembali dengan teliti
+5. test kembali, 
+6. Selesai

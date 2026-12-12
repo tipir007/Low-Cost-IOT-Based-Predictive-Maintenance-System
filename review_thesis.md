@@ -2,8 +2,10 @@
 
 > Ringkasan hasil diskusi perencanaan tesis Christopher Roberto Panjaitan
 > Program: Master of Statistics & Data Science — IPB University
-> Terakhir diperbarui: 22 November 2026 (meja: **Sesi 2 microSD lulus**; PPT Rev02 + persamaan s16/s23 + contoh angka s25)  
-> **Log progress operasional:** `Progress Thesis/PROGRESS.md`
+> Terakhir diperbarui: **5 Desember 2026** (arahan dosen → anomaly detection: lihat rencana baru)  
+> **Log progress operasional:** `Progress Thesis/PROGRESS.md`  
+> **PPT yang dipresentasikan:** `Proposal Thesis/presentasi_Proposal_ChristopherRev02_fixed.pptx` (29 slide)  
+> **Rencana pivot AD (belum mengganti kunci §1a sampai dosen ratifikasi):** `plan_anomalydetection_thesis.md`
 
 ---
 
@@ -63,8 +65,8 @@ Acuan: `FIX - PMC - Sigma Data Automation - EcoReward.pdf` — ditiru **cara men
 | Keputusan | Isi |
 |---|---|
 | **Jalur visual** | **B — PMC/EcoReward-like:** kanvas bersih, section opener penuh, kontras tinggi. **GEMO bukan template utama.** |
-| **Berkas PPT aktif** | `Proposal Thesis/presentasi_Proposal_ChristopherRev02.ppt` (+ `.pptx`) — Bab I + Bab II + jembatan model sebelum rumusan (**29 slide**). |
-| **Arsip** | Rev01 (`presentasi_Proposal_ChristopherRev01.ppt`); GEMO backup `…_GEMO_backup_20261120_1957`; template GEMO (referensi saja). |
+| **Berkas yang dipresentasikan (kunci 5 Des 2026)** | `Proposal Thesis/presentasi_Proposal_ChristopherRev02_fixed.pptx` — **29 slide**; review detail §1c-bis. |
+| **Arsip / draft** | Rev02 tanpa `_fixed`; Rev01; Rev03 Aesthetic; GEMO backup `…_GEMO_backup_20261120_1957`; template GEMO. |
 | **Berkas Gantt** | `Proposal Thesis/Timeline_Penelitian_Christopher_Gantt.xlsx` → sheet **`Gantt_Bulanan`** → `aset_presentasi/png_gantt_bulanan.png`. |
 | **Yang ditiru** | Cover bersih; outline bernomor; opener per bab; 1 ide/slide; gambar/diagram; Gantt; penutup. |
 | **Yang tidak ditiru** | WBS, anggaran, stakeholder matrix, risk register sebagai kerangka kolokium. |
@@ -94,6 +96,95 @@ Acuan: `FIX - PMC - Sigma Data Automation - EcoReward.pdf` — ditiru **cara men
 | 7 | Slide jembatan sebelum rumusan (mengapa 3 model); total 29 | ✅ |
 | 8 | Pengait antar-slide + verifikasi 1→29 + font terbaca | ✅ (20 Nov 2026) |
 | 9 | Ekspansi TPM/CBM/PHM (slide 13) + persamaan Word OMath (16/23) | ✅ |
+| 10 | Presentasi kolokium memakai `_fixed.pptx` | ✅ (terekam 5 Des 2026) |
+
+### 1c-bis. Review detail PPT yang dipresentasikan (5 Desember 2026)
+
+**Berkas:** `Proposal Thesis/presentasi_Proposal_ChristopherRev02_fixed.pptx`  
+**Metode review:** ekstraksi teks seluruh slide + hitung aset gambar; dicek terhadap keputusan terkunci §1a–§1c (6 lengan, tangga 3 tahap, FEMTO/C-MAPSS, meja 60 W, IoT = stretch).
+
+#### Verdict
+
+| Aspek | Nilai | Catatan |
+|---|---|---|
+| Keselarasan isi vs kunci tesis | **Kuat** | Judul, 6 lengan, ±≠label, WL, tangga 3 tahap, gate Jan 2027 konsisten |
+| Alur narasi kolokium | **Kuat** | Bab I → Bab II → metode → Gantt → output; jembatan model sebelum rumusan |
+| Visual / PMC | **Cukup–baik** | Opener bab, matriks 6 lengan, gambar persamaan s16/s23/s25, Gantt; s20 terutama gambar tabel |
+| Risiko Q&A | **Sedang** | Naskah proposal docx masih bisa tertinggal (XGBoost-only) vs PPT 6 lengan; meja PZEM/AC belum lulus saat PPT dikunci |
+| Perlu rebuild sebelum sidang? | **Tidak wajib** | Cukup catatan revisi minor jika pembimbing minta; jangan ganti file kunci tanpa alasan |
+
+#### Inventaris slide (29)
+
+| # | Peran | Isi inti (ringkas) | Aset | Selaras kunci? |
+|---:|---|---|---:|---|
+| 1 | Cover | IPB; judul penuh; Christopher M0501252075; pembimbing Septian & Sachnaz; Bogor 2026 | 1 img | ✅ |
+| 2 | Outline | I Pendahuluan · II Pustaka · III Metode · IV Jadwal/output | — | ✅ |
+| 3 | Opener Bab I | Pendahuluan | — | ✅ |
+| 4 | 1.1 | Keandalan; evolusi korektif→preventif→prediktif; TPM; PdM → RUL | 1 | ✅ |
+| 5 | 1.1 | RUL; getaran/suhu/arus; IoT murah; FEMTO + C-MAPSS metrik; cold-start | 1 | ✅ |
+| 6 | 1.1 | Cold-start vs log CMMS; usulan WL; validasi FEMTO & meja 60 W; kontribusi di **mekanisme label** | — | ✅ |
+| 7 | 1.1 | **Fitur ≠ label**: X (RMS/kurt/suhu/arus) · Y kuat · Ỹ weak (selang; tidak digabung CSV) | — | ✅ penting |
+| 8 | Jembatan model | Mengapa XGBoost AFT, LSTM, GRU (selisih antar model & ± WL) | — | ✅ |
+| 9 | 1.2 Rumusan | (1) bentuk WL (2) rumuskan 3 model ± WL (3) sejauh mana WL meningkatkan kinerja | — | ✅ |
+| 10 | 1.3–1.4 | Tujuan 1–4 (termasuk tabel fitur meja 60 W) + manfaat teoretis/praktis/industri/akademik | — | ✅ |
+| 11 | 1.5 | Tangga 1 lantai / 2 target RUL / 3 stretch IoT+Android; batas objek & fallback | — | ✅ |
+| 12 | Opener Bab II | Tinjauan pustaka | — | ✅ |
+| 13 | 2.1–2.2 | TPM → CBM → PHM; 4 proses generik → RUL | 1 | ✅ |
+| 14 | 2.3 | Definisi RUL; syarat RTF; benchmark FEMTO utama / C-MAPSS metrik | — | ✅ |
+| 15 | 2.4 | Survival → jembatan AFT & loss interval-censored LSTM/GRU | 1 | ✅ |
+| 16 | 2.5 | Getaran (RMS, kurtosis) + MCSA/arus; PZEM 10 A di 220 V; persamaan (gambar) | 2 | ✅ |
+| 17 | 2.6 | XGBoost AFT / LSTM / GRU diuji ± WL; **CNN pustaka saja** | — | ✅ |
+| 18 | 2.7 | Weak supervision; bukan MSE titik palsu; AFT bounds / survival loss | 1 | ✅ |
+| 19 | 2.8 | Alur sensor→fitur sebagai konteks; IoT/Android bukan objek utama | 1 | ✅ |
+| 20 | 2.9 | Penelitian terkait (konten utama di gambar tabel) | 1 | ⚠️ teks jarang terekstrak — pastikan sitasi terbaca di proyektor |
+| 21 | Sintesis | Celah cold-start/log; klaim metodologis + empiris 6 lengan + data meja + FEMTO | — | ✅ |
+| 22 | Opener metode | Data, 6 lengan, label | — | ✅ |
+| 23 | Data & metrik | FEMTO / C-MAPSS metrik / meja 60 W; fitur; RMSE + skor PHM; persamaan (gambar) | 2 | ✅ |
+| 24 | Matriks 6 lengan | 3 model × tanpa/dengan WL; data/fitur/split/metrik sama | — | ✅ inti eksperimen |
+| 25 | Strong vs weak | Contoh angka + jalur survival/interval-censored (gambar) | 2 | ✅ |
+| 26 | Meja 60 W | ESP32; CSV microSD; baseline→degradasi; gate Jan 2027; paralel A/B | 5 | ✅; status alat di lapangan menyusul |
+| 27 | Gantt | Timeline bulanan; gate data awal Jan 2027 | 1 | ✅ |
+| 28 | Output | Keluaran 1–3; celah dijawab; terkunci: judul, 6 lengan, IoT stretch | — | ✅ |
+| 29 | Terima kasih | Siap masukan | 1 | ✅ |
+
+#### Kekuatan
+
+1. **Kontribusi diposisikan benar** (s6, s21, s28): mekanisme *weak label* / cold-start — bukan klaim “IoT baru”.
+2. **Disiplin fitur vs label** (s7, s16, s18, s25) mengurangi risiko salah paham MCSA/arus sebagai label.
+3. **Desain 6 lengan eksplisit** (s8–s10, s17, s24) dengan kontrol: hanya penyandian label yang berubah.
+4. **Tangga 3 tahap + fallback** (s11, s28) selaras §1b; IoT/Android jelas stretch.
+5. **Persamaan & contoh** pada s16 / s23 / s25 memakai gambar (Word OMath) — cocok untuk proyektor.
+6. **Cover & pembimbing** sesuai lembar persetujuan.
+
+#### Celah / risiko (bukan wajib ubah file kunci)
+
+| # | Temuan | Saran |
+|---|---|---|
+| 1 | Slide **20** hampir seluruhnya gambar — sulit di-grep; risiko font kecil di layar | Saat Q&A, siapkan 2–3 baris “penelitian terkait” lisan; jika revisi, naikkan kontras/ukuran |
+| 2 | **Proposal `.docx`** di §13 masih dicatat XGBoost-only vs PPT 6 lengan | Selaraskan naskah ke matriks s24 sebelum/sesudah masukan kolokium |
+| 3 | s26 menyebut microSD/PZEM/rpm “menyusul” — meja nyata (Des 2026) sudah lebih maju di getaran; PZEM AC belum lulus | Update status alat di naskah/Bab IV nanti; PPT kolokium boleh dibiarkan sebagai snapshot |
+| 4 | Timestamp cover “Bogor, 2026” tanpa tanggal hari | Normal untuk proposal; isi tanggal resmi jika diminta prodi |
+| 5 | Tidak ada slide angka RMSE empiris (memang belum gate Jan 2027) | Tetap jujur: hasil = rencana; gate data di s27 |
+
+#### Cek konsistensi vs kunci §1a
+
+| Kunci | Di PPT `_fixed`? |
+|---|---|
+| Judul panjang tidak diubah | ✅ s1 |
+| XGBoost AFT + LSTM + GRU × ± WL (6) | ✅ s8, s17, s24 |
+| CNN hanya pustaka | ✅ s17 |
+| FEMTO utama; C-MAPSS metrik | ✅ s5, s14, s23 |
+| Log pabrik = struktur label, tidak digabung CSV | ✅ s7, s11, s23 |
+| Meja gearbox 60 W / fitur node | ✅ s10, s23, s26 |
+| IoT + Android = Tahap 3 stretch | ✅ s11, s19, s28 |
+| Gate data dosen awal Jan 2027 | ✅ s26, s27, s28 |
+
+#### Rekomendasi tindak lanjut (pasca presentasi)
+
+1. Simpan `_fixed.pptx` sebagai **versi presentasi resmi**; jangan overwrite tanpa salinan bertanggal.
+2. Tangkap masukan pembimbing/penguji ke log singkat di `Progress Thesis/PROGRESS.md`.
+3. Selaraskan `Proposal_Christopher_*.docx` ke 6 lengan jika belum.
+4. Lanjutkan meja: **PZEM sisi 220 V** → CSV `V/I/P` → setpoint → arah uji panjang (sejajar FEMTO).
 
 ### 1d. Timeline penelitian (disusun 20 November 2026)
 
@@ -413,8 +504,10 @@ Motor 60 W ini adalah mesin berputar di laboratorium, bukan mesin produksi. Di n
 | `Thesis_Christopher_M0501252075.docx` / `.pdf` | Naskah resmi yang dibaca dosen. Judul asli dikembalikan. Model: XGBoost AFT + LSTM + GRU (± WL) perlu diselaraskan ke naskah setelah `review_thesis.md` | **review dikunci 20 Nov 2026; naskah belum ikut** |
 | `Thesis_Christopher_Roberto.docx` | Naskah generator `build_thesis.py` (Bab I–III + Daftar Pustaka, tanpa sampul) | Diselaraskan dengan naskah resmi |
 | `Thesis_Christopher_Roberto.pdf` | Hasil konversi (untuk verifikasi visual) | Byproduct |
-| `Proposal Thesis/Proposal_Christopher_M0501252075.docx` | Proposal kolokium. Bagian depan mengikuti contoh yang disahkan. Bab I–III tetap | Pembimbing: Septian Rahardiantoro; Sachnaz Desta Oktarina. Model di naskah masih XGBoost-only — perlu diselaraskan ke 6 lengan. Tanggal kolokium masih kosong |
-| `Proposal Thesis/presentasi_Proposal_ChristopherRev02.ppt` / `.pptx` | Presentasi kolokium aktif — Bab I+II + jembatan; **29 slide**; PMC; 6 lengan; Gantt; s16/s23 persamaan diperbesar + keterangan variabel; s25 contoh angka strong/weak + baris survival loss | ✅ Rev02 (update slide 20–22 Nov 2026) |
+| `Proposal Thesis/Proposal_Christopher_M0501252075.docx` | Proposal kolokium jalur RUL (XGBoost ± WL) | Arsip aktif lama; salinan `…_RUL_XGBoost_arsip_20261205.docx` |
+| `Proposal Thesis/Proposal_Christopher_M0501252075_Rev01.docx` | **Proposal AD** (payung PdM + deteksi anomali multimodal); Bab I–III + ringkasan; verifikasi 17 hlm ALL_OK | ✅ Draft 5 Des 2026; judul menunggu ratifikasi dosen |
+| `Proposal Thesis/presentasi_Proposal_ChristopherRev02_fixed.pptx` | **PPT yang dipresentasikan** (kunci 5 Des 2026) — 29 slide; review detail §1c-bis | ✅ Dipresentasikan |
+| `Proposal Thesis/presentasi_Proposal_ChristopherRev02.ppt` / `.pptx` | Draft Rev02 sebelum `_fixed` | Arsip |
 | `Proposal Thesis/presentasi_Proposal_ChristopherRev01.ppt` / `.pptx` | Arsip Rev01 (18 slide, sebelum pelengkapan Bab I–II) | Arsip |
 | `Proposal Thesis/Timeline_Penelitian_Christopher_Gantt.xlsx` | Gantt penelitian: Data, **Gantt_Bulanan** (untuk PPT), Mingguan_Gate, Jalur_Paralel | ✅ Ada (20 Nov 2026) |
 | `Proposal Thesis/Journal Style Powerpoint Template by GEMO EDITS.pptx` | Template jurnal GEMO (versi lama) | **Arsip / referensi** — bukan template utama lagi |
